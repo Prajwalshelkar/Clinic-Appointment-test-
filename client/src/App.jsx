@@ -14,57 +14,81 @@ import ManageAppointments from "./pages/ManageAppointments";
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/doctors" element={<Doctors />} />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-          <Route
-            path="/book"
-            element={
-              <ProtectedRoute>
-                <BookAppointment />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/my-appointments"
-            element={
-              <ProtectedRoute>
-                <MyAppointments />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute adminOnly={true}>
-                <AdminDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/doctors"
-            element={
-              <ProtectedRoute adminOnly={true}>
-                <ManageDoctors />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/appointments"
-            element={
-              <ProtectedRoute adminOnly={true}>
-                <ManageAppointments />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </main>
+        <Route
+          path="/*"
+          element={
+            <div className="app-layout">
+              <Navbar />
+              <div className="main-area">
+                <main className="container">
+                  <Routes>
+                    <Route
+                      path="/"
+                      element={
+                        <ProtectedRoute>
+                          <Home />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/doctors"
+                      element={
+                        <ProtectedRoute>
+                          <Doctors />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/book"
+                      element={
+                        <ProtectedRoute>
+                          <BookAppointment />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/my-appointments"
+                      element={
+                        <ProtectedRoute>
+                          <MyAppointments />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/admin"
+                      element={
+                        <ProtectedRoute adminOnly={true}>
+                          <AdminDashboard />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/admin/doctors"
+                      element={
+                        <ProtectedRoute adminOnly={true}>
+                          <ManageDoctors />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/admin/appointments"
+                      element={
+                        <ProtectedRoute adminOnly={true}>
+                          <ManageAppointments />
+                        </ProtectedRoute>
+                      }
+                    />
+                  </Routes>
+                </main>
+              </div>
+            </div>
+          }
+        />
+      </Routes>
     </BrowserRouter>
   );
 }

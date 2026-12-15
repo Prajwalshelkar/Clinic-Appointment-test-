@@ -15,6 +15,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-brand">
+        <span className="brand-mark">+</span>
         Clinic Appointment System
       </Link>
 

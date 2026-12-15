@@ -13,12 +13,9 @@ function AdminDashboard() {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const token = localStorage.getItem("token");
-        const headers = { Authorization: `Bearer ${token}` };
-
         const [statsRes, usersRes] = await Promise.all([
-          axios.get("/api/admin/stats", { headers }),
-          axios.get("/api/admin/users", { headers }),
+          axios.get("/api/admin/stats"),
+          axios.get("/api/admin/users"),
         ]);
 
         setStats(statsRes.data);
@@ -34,6 +31,7 @@ function AdminDashboard() {
   return (
     <div>
       <h2>Admin Dashboard</h2>
+      <p className="page-subtitle">Clinic overview at a glance.</p>
       {error && <div className="error-msg">{error}</div>}
 
       <div className="stats-grid">
@@ -52,7 +50,7 @@ function AdminDashboard() {
       </div>
 
       <div className="card table-wrapper">
-        <h3 style={{ marginBottom: "14px" }}>Registered Users</h3>
+        <h3 className="card-title">Registered Users</h3>
         {users.length === 0 ? (
           <p>No users found.</p>
         ) : (

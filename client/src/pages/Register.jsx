@@ -19,6 +19,13 @@ function Register() {
       return;
     }
 
+    // Basic email format check (text@text.text)
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+
     if (password.length < 6) {
       setError("Password must be at least 6 characters");
       return;
@@ -91,7 +98,7 @@ function Register() {
         </button>
       </form>
 
-      <p style={{ marginTop: "14px", fontSize: "14px" }}>
+      <p className="form-footer">
         Already have an account? <Link to="/login">Login here</Link>
       </p>
     </div>

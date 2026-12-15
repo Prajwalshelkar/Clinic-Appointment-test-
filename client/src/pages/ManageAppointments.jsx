@@ -8,10 +8,7 @@ function ManageAppointments() {
 
   const fetchAppointments = async () => {
     try {
-      const token = localStorage.getItem("token");
-      const res = await axios.get("/api/admin/appointments", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get("/api/admin/appointments");
       setAppointments(res.data);
     } catch (err) {
       setError("Failed to load appointments");
@@ -26,12 +23,7 @@ function ManageAppointments() {
     setError("");
     setMessage("");
     try {
-      const token = localStorage.getItem("token");
-      await axios.put(
-        `/api/admin/appointments/${id}/status`,
-        { status },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await axios.put(`/api/admin/appointments/${id}/status`, { status });
       setMessage(`Appointment ${status}`);
       fetchAppointments();
     } catch (err) {
@@ -42,6 +34,7 @@ function ManageAppointments() {
   return (
     <div>
       <h2>Manage Appointments</h2>
+      <p className="page-subtitle">Approve or reject pending requests.</p>
       {error && <div className="error-msg">{error}</div>}
       {message && <div className="success-msg">{message}</div>}
 

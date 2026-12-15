@@ -64,7 +64,7 @@ function Login() {
         </button>
       </form>
 
-      <p style={{ marginTop: "14px", fontSize: "14px" }}>
+      <p className="form-footer">
         New patient? <Link to="/register">Register here</Link>
       </p>
     </div>

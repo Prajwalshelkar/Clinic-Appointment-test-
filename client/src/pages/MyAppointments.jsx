@@ -8,10 +8,7 @@ function MyAppointments() {
 
   const fetchMyAppointments = async () => {
     try {
-      const token = localStorage.getItem("token");
-      const res = await axios.get("/api/appointments/my", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get("/api/appointments/my");
       setAppointments(res.data);
     } catch (err) {
       setError("Failed to load your appointments");
@@ -26,12 +23,7 @@ function MyAppointments() {
     setError("");
     setMessage("");
     try {
-      const token = localStorage.getItem("token");
-      await axios.put(
-        `/api/appointments/${id}/cancel`,
-        {},
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await axios.put(`/api/appointments/${id}/cancel`);
       setMessage("Appointment cancelled");
       fetchMyAppointments();
     } catch (err) {
@@ -42,6 +34,7 @@ function MyAppointments() {
   return (
     <div>
       <h2>My Appointments</h2>
+      <p className="page-subtitle">Your booked, approved and cancelled visits.</p>
       {error && <div className="error-msg">{error}</div>}
       {message && <div className="success-msg">{message}</div>}
 

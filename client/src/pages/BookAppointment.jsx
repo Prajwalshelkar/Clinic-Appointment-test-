@@ -11,6 +11,16 @@ const TIME_SLOTS = [
   "04:00 PM - 04:30 PM",
 ];
 
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+// Today's date as YYYY-MM-DD in local time (used as the minimum date)
+const getToday = () => {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+};
+
 function BookAppointment() {
   const [searchParams] = useSearchParams();
   const [doctors, setDoctors] = useState([]);
@@ -33,6 +43,8 @@ function BookAppointment() {
     loadDoctors();
   }, []);
 
+  const selectedDoctor = doctors.find((doc) => doc._id === doctorId);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -43,13 +55,19 @@ function BookAppointment() {
       return;
     }
 
+    // Check that the doctor works on the weekday of the chosen date
+    const dayName = DAY_NAMES[new Date(date + "T00:00:00").getDay()];
+    const worksOnThatDay = selectedDoctor.availableDays.some(
+      (d) => d.toLowerCase() === dayName.toLowerCase()
+    );
+
+    if (!worksOnThatDay) {
+      setError(`${selectedDoctor.name} is not available on ${dayName}`);
+      return;
+    }
+
     try {
-      const token = localStorage.getItem("token");
-      await axios.post(
-        "/api/appointments",
-        { doctor: doctorId, date, timeSlot },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await axios.post("/api/appointments", { doctor: doctorId, date, timeSlot });
 
       setSuccess("Appointment booked successfully! Redirecting...");
       setTimeout(() => {
@@ -63,6 +81,7 @@ function BookAppointment() {
   return (
     <div className="card form-card">
       <h2>Book an Appointment</h2>
+      <p className="page-subtitle">Choose a doctor, a date and a time slot.</p>
       {error && <div className="error-msg">{error}</div>}
       {success && <div className="success-msg">{success}</div>}
 
@@ -77,6 +96,11 @@ function BookAppointment() {
               </option>
             ))}
           </select>
+          {selectedDoctor && (
+            <p className="hint">
+              Available on: {selectedDoctor.availableDays.join(", ")}
+            </p>
+          )}
         </div>
 
         <div className="form-group">
@@ -85,7 +109,7 @@ function BookAppointment() {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            min={new Date().toISOString().split("T")[0]}
+            min={getToday()}
           />
         </div>
 
@@ -101,7 +125,7 @@ function BookAppointment() {
           </select>
         </div>
 
-        <button type="submit" className="btn">
+        <button type="submit" className="btn btn-full">
           Confirm Booking
         </button>
       </form>

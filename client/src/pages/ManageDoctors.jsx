@@ -59,14 +59,11 @@ function ManageDoctors() {
     };
 
     try {
-      const token = localStorage.getItem("token");
-      const headers = { Authorization: `Bearer ${token}` };
-
       if (editingId) {
-        await axios.put(`/api/doctors/${editingId}`, payload, { headers });
+        await axios.put(`/api/doctors/${editingId}`, payload);
         setMessage("Doctor updated successfully");
       } else {
-        await axios.post("/api/doctors", payload, { headers });
+        await axios.post("/api/doctors", payload);
         setMessage("Doctor added successfully");
       }
 
@@ -92,10 +89,7 @@ function ManageDoctors() {
     setError("");
     setMessage("");
     try {
-      const token = localStorage.getItem("token");
-      await axios.delete(`/api/doctors/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.delete(`/api/doctors/${id}`);
       setMessage("Doctor deleted successfully");
       fetchDoctors();
     } catch (err) {
@@ -106,11 +100,12 @@ function ManageDoctors() {
   return (
     <div>
       <h2>Manage Doctors</h2>
+      <p className="page-subtitle">Add, edit or remove doctors.</p>
       {error && <div className="error-msg">{error}</div>}
       {message && <div className="success-msg">{message}</div>}
 
       <div className="card">
-        <h3 style={{ marginBottom: "14px" }}>
+        <h3 className="card-title">
           {editingId ? "Edit Doctor" : "Add New Doctor"}
         </h3>
         <form onSubmit={handleSubmit}>
@@ -184,7 +179,7 @@ function ManageDoctors() {
       </div>
 
       <div className="card table-wrapper">
-        <h3 style={{ marginBottom: "14px" }}>Doctors List</h3>
+        <h3 className="card-title">Doctors List</h3>
         {doctors.length === 0 ? (
           <p>No doctors added yet.</p>
         ) : (
